@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI in Education: Ethics & Learning</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Enhancing Understanding or Enabling Dishonesty?</h1>
+        <p class="subtitle">AI’s Role in Student Learning</p>
+      </header>
+
+      <!-- SECTION 1: About Students & AI Use -->
+      <div class="section">
+        <h2>How Students Use AI for School</h2>
+        <p>
+          Our survey asked students when and how they use AI tools (like
+          ChatGPT, Gemini, Copilot) for school work.
+        </p>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-number">88%</div>
+            <div class="stat-label">
+              Have used GenAI in at least one class or assignment.
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">72%</div>
+            <div class="stat-label">
+              Say AI is okay only if they still understand the work themselves.
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">
+              Average number of uses (explaining, summarizing, drafting, coding,
+              etc.).
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container chart-small">
+          <h3>Common Ways Students Use AI</h3>
+          <div class="chart-inner">
+            <canvas id="usageChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: How Students See AI: Tool vs Cheating -->
+      <div class="section">
+        <h2>How Students See AI: Tool vs. Cheating</h2>
+        <div class="two-column ai-views-layout">
+          <div class="ai-views-patterns">
+            <p class="mb-sm">
+              Responses from the survey show some consistent patterns:
+            </p>
+
+            <div class="mini-grid">
+              <div class="mini-card">
+                <strong>AI as a helper</strong>
+                Many students like AI for explanations, examples, and practice.
+              </div>
+              <div class="mini-card">
+                <strong>“I must still understand”</strong>
+                AI feels okay if they can still explain the work themselves.
+              </div>
+              <div class="mini-card">
+                <strong>AI writing = cheating</strong>
+                Most say it’s cheating when AI writes most of the assignment.
+              </div>
+              <div class="mini-card">
+                <strong>Rules are unclear</strong>
+                Not everyone knows exactly what each teacher allows.
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-views-slider">
+            <div class="slider-card">
+              <div class="slider-vertical-wrapper">
+                <!-- Vertical slider on the left -->
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="20"
+                  id="ethicsSlider"
+                  class="slider slider--vertical"
+                />
+
+                <!-- Labels stacked on the right -->
+                <div class="slider-vertical-labels">
+                  <span class="cheat-side">Cheating</span>
+                  <span class="help-side">Learning</span>
+                </div>
+              </div>
+
+              <div id="sliderResult" class="slider-result"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: Core Issues -->
+      <div class="section">
+        <h2>Core Issues Behind These Views</h2>
+
+        <div class="two-column core-issues-layout">
+          <!-- Image on the left -->
+          <div class="image-panel core-issues-image">
+            <figure class="figure">
+              <img
+                src="image_1.png"
+                alt="Infographic showing AI as a learning tool on one side and cheating on the other side"
+              />
+            </figure>
+          </div>
+
+          <!-- Issues on the right, single column list -->
+          <div>
+            <div class="three-column">
+              <div class="issue-card collapsible" onclick="toggleCard(this)">
+                <h3>Blurry Boundaries</h3>
+                <div class="hidden-content">
+                  <p>
+                    GenAI can brainstorm, outline, write, and debug. From the
+                    outside, it’s hard to see where student thinking stops and
+                    AI begins.
+                  </p>
+                </div>
+              </div>
+
+              <div class="issue-card collapsible" onclick="toggleCard(this)">
+                <h3>Grades vs Skills</h3>
+                <div class="hidden-content">
+                  <p>
+                    If AI did half the work, does the grade still show your
+                    skill? When we reward speed and polish, AI becomes the easy
+                    strategy instead of practice.
+                  </p>
+                </div>
+              </div>
+
+              <div class="issue-card collapsible" onclick="toggleCard(this)">
+                <h3>Unclear Rules</h3>
+                <div class="hidden-content">
+                  <p>
+                    Without clear AI policies, two students might do the same
+                    thing but only one gets in trouble, which feels unfair and
+                    confusing.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: Fairness & AI Detection -->
+      <div class="section">
+        <h2>Fairness & AI Detection</h2>
+
+        <div class="fairness-layout">
+          <div>
+            <p class="mb-sm">
+              The survey also asked how worried students are about being falsely
+              accused of AI cheating, and how fair AI detectors feel.
+            </p>
+
+            <!-- <div class="warning-box">
+              <h3>Students' Concerns</h3>
+              <p class="mt-xs">
+                Many said they are at least “somewhat worried” about being
+                falsely flagged, even when they did the work themselves.
+              </p>
+            </div> -->
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-card collapsible" onclick="toggleCard(this)">
+              <strong>False Alarms</strong>
+              <div class="hidden-content">
+                <p>
+                  Honest work can look “too polished” or different from past
+                  writing and get flagged as AI-written.
+                </p>
+              </div>
+            </div>
+            <div class="mini-card collapsible" onclick="toggleCard(this)">
+              <strong>Bias Risks</strong>
+              <div class="hidden-content">
+                <p>
+                  Writing style, language background, or topic choice can affect
+                  detection scores and who gets flagged.
+                </p>
+              </div>
+            </div>
+            <div class="mini-card collapsible" onclick="toggleCard(this)">
+              <strong>Weak Appeals</strong>
+              <div class="hidden-content">
+                <p>
+                  Students often don’t know how to challenge a detection result
+                  or prove that they wrote the work.
+                </p>
+              </div>
+            </div>
+            <div class="mini-card collapsible" onclick="toggleCard(this)">
+              <strong>Ideal Approach</strong>
+              <div class="hidden-content">
+                <p>
+                  Use detectors only as one clue, combine with human judgment,
+                  and talk directly with the student.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: What Counts as Real Learning? -->
+      <div class="section">
+        <h2>What Counts as “Real Learning” with AI?</h2>
+
+        <div class="two-column">
+          <div class="chart-container chart-small">
+            <h3>Learning Goals in an AI Era</h3>
+            <div class="bar-chart">
+              <div class="bar" style="height: 85%">
+                <div class="bar-label">Understanding Concepts</div>
+              </div>
+              <div class="bar" style="height: 75%">
+                <div class="bar-label">Critical Thinking</div>
+              </div>
+              <div class="bar" style="height: 60%">
+                <div class="bar-label">Applying Knowledge</div>
+              </div>
+              <div class="bar" style="height: 40%">
+                <div class="bar-label">Memorizing Facts</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-center-vertical">
+            <div>
+              <h3 class="mb-sm">Good vs Bad Use of AI</h3>
+              <ul class="list-text">
+                <li>
+                  <strong>Good use:</strong> AI explains, gives examples, or
+                  helps you practice — and you can still explain the idea
+                  yourself.
+                </li>
+                <li>
+                  <strong>Bad use:</strong> AI produces most of the final work
+                  and you submit it without really understanding it.
+                </li>
+              </ul>
+              <p class="paragraph-note">
+                Real learning means being able to explain, apply, and adapt
+                knowledge with or without AI. AI should support that, not
+                replace it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6: Moving Forward -->
+      <div class="section">
+        <h2>Is My AI Use OK?</h2>
+
+        <div class="gray-box">
+          <div class="checklist-layout">
+            <div>
+              <h3 class="section-subtitle">Quick Checklist for Students</h3>
+              <div class="solution-grid">
+                <div class="solution-card">
+                  <strong>1. Is it allowed?</strong>
+                  <p>
+                    Does your teacher or syllabus say this use of AI is okay?
+                  </p>
+                </div>
+                <div class="solution-card">
+                  <strong>2. Can you explain it?</strong>
+                  <p>Could you explain or redo the work without AI?</p>
+                </div>
+                <div class="solution-card">
+                  <strong>3. Would you admit it?</strong>
+                  <p>
+                    Would you feel fine telling your teacher how you used AI?
+                  </p>
+                </div>
+                <div class="solution-card">
+                  <strong>4. Did you learn?</strong>
+                  <p>
+                    Do you understand more now, or just have a finished answer?
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="image-panel">
+              <figure class="figure">
+                <img
+                  src="image_2.png"
+                  alt="Checklist-style visual about using AI responsibly"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="conclusion-box">
+          <h3>Beyond Catching Cheaters</h3>
+          <p>
+            Survey results suggest students want both: AI that helps them learn,
+            and fair systems that don’t punish honest work. The goal is to use
+            AI as a normal learning tool while keeping grades tied to real
+            understanding.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
